@@ -7,32 +7,40 @@ This project implements a UART (Universal Asynchronous Receiver/Transmitter) tra
 The transmitter converts parallel 8-bit data into serial data and sends it one bit at a time through the TX line. An FSM (Finite State Machine) controls the transmission process.
 The design is simulated using EDA Playground.
 
-2. Project Specifications
+## 2. Project Specifications
 
-Parameter| Specification
-Project Name| UART Transmitter
-Design Language| Verilog HDL
-Communication Type| Serial Communication
-Clock Frequency| 50 MHz
-Clock Period| 20 ns
-Data Width| 8 bits
-Parity| None
-Stop Bits| 1
-UART Configuration| 8N1
-Data Transmission| LSB First
-FSM States| IDLE, START, DATA, STOP
-Simulation Tool| EDA Playground
-CLKS_PER_BIT| 4
+| Parameter | Specification |
+|-----------|---------------|
+| Project Name | UART Transmitter Design |
+| Design Language | Verilog HDL |
+| Communication Type | Serial Communication |
+| Clock Frequency | 50 MHz |
+| Clock Period | 20 ns |
+| Data Width | 8 bits |
+| Parity | None |
+| Stop Bits | 1 |
+| UART Configuration | 8N1 |
+| Data Transmission | LSB First |
+| FSM States | IDLE, START, DATA, STOP |
+| Simulation Tool | EDA Playground |
+| CLKS_PER_BIT | 4 |
 
-3. Working Principle
+## 3. Working Principle
 
 The UART transmitter operates using four FSM states:
 
-State| State Encoding| Function
-IDLE| 2'b00| Waits for a transmission request.
-START| 2'b01| Sends the start bit (logic LOW).
-DATA| 2'b10| Sends 8 data bits, one at a time.
-STOP| 2'b11| Sends the stop bit (logic HIGH).
+| State | State Encoding | Function |
+|-------|----------------|----------|
+| IDLE | 2'b00 | Waits for a transmission request. |
+| START | 2'b01 | Sends the start bit (logic LOW). |
+| DATA | 2'b10 | Sends 8 data bits, one at a time. |
+| STOP | 2'b11 | Sends the stop bit (logic HIGH). |
+
+### Transmission Sequence
+
+IDLE → START → DATA → STOP → IDLE
+
+The UART transmitter sends the Least Significant Bit (LSB) first.
 
 The transmission follows this sequence:
 
@@ -69,7 +77,7 @@ File| Description
 
 The UART transmitter was simulated using EDA Playground. The following waveforms show the overall transmission, FSM operation, and internal signal behaviour.
 
-[EDA Playground simulation link:](https://edaplayground.com/x/b7zg)
+[EDA Playground simulation link](https://edaplayground.com/x/b7zg)
 
 6.1 Initial UART Waveform
 
