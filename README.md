@@ -5,7 +5,6 @@ UART Transmitter using Verilog HDL
 This project implements a UART (Universal Asynchronous Receiver/Transmitter) transmitter using Verilog HDL.
 
 The transmitter converts parallel 8-bit data into serial data and sends it one bit at a time through the TX line. An FSM (Finite State Machine) controls the transmission process.
-
 The design is simulated using EDA Playground.
 
 2. Project Specifications
@@ -23,17 +22,17 @@ UART Configuration| 8N1
 Data Transmission| LSB First
 FSM States| IDLE, START, DATA, STOP
 Simulation Tool| EDA Playground
-Simulation CLKS_PER_BIT| 4
+CLKS_PER_BIT| 4
 
 3. Working Principle
 
 The UART transmitter operates using four FSM states:
 
 State| State Encoding| Function
-IDLE| 2'b00| Waits for a transmission request
-START| 2'b01| Sends the start bit (logic LOW)
-DATA| 2'b10| Sends 8 data bits, one at a time
-STOP| 2'b11| Sends the stop bit (logic HIGH)
+IDLE| 2'b00| Waits for a transmission request.
+START| 2'b01| Sends the start bit (logic LOW).
+DATA| 2'b10| Sends 8 data bits, one at a time.
+STOP| 2'b11| Sends the stop bit (logic HIGH).
 
 The transmission follows this sequence:
 
@@ -48,13 +47,10 @@ For example, the input data "8'b11001010" (CA in hexadecimal) is transmitted in 
 4. Baud Rate and Clock Configuration
 
 The baud counter controls how long each transmitted bit remains on the TX line.
-
 The number of clock cycles per bit is calculated using:
 
 "CLKS_PER_BIT = Clock Frequency / Baud Rate"
-
 For a 50 MHz clock and 9600 baud:
-
 "CLKS_PER_BIT = 50,000,000 / 9600 ≈ 5208"
 
 For faster simulation, CLKS_PER_BIT = 4 is used in the testbench. This reduces the simulation time while allowing the transmission sequence to be observed.
@@ -67,15 +63,17 @@ File| Description
 "uart_tx.v"| Main UART transmitter design
 "tb_uart_tx.v"| Testbench for simulating the transmitter
 "README.md"| Project documentation
-"waveforms/"| Contains simulation waveform screenshots
+
 
 6. Simulation Results and Waveform Analysis
 
 The UART transmitter was simulated using EDA Playground. The following waveforms show the overall transmission, FSM operation, and internal signal behaviour.
 
+[EDA Playground simulation link:](https://edaplayground.com/x/b7zg)
+
 6.1 Initial UART Waveform
 
-![Initial UART Waveform](uart_tx_initial_waveform.png)
+[Initial UART Waveform](uart_tx_initial_waveform.png)
 
 Observation:
 
@@ -90,7 +88,7 @@ This waveform provides an overall view of the UART transmitter operation.
 
 6.2 FSM State Waveform
 
-![FSM Waveform](uart_tx_fsm_waveform.png)
+[FSM State Waveform](uart_tx_fsm_waveform.png)
 
 Observation:
 
@@ -103,9 +101,9 @@ The waveform shows the transitions between the four FSM states:
 
 After completing the transmission, the FSM returns to the IDLE state.
 
-6.3 Detailed Internal UART Waveform
+6.3 Detailed  UART Waveform
 
-![Detailed UART Waveform] (uart_tx_final_waveform.png)
+[Detailed UART Waveform](uart_tx_final_waveform.png)
 
 Observation:
 
@@ -153,3 +151,6 @@ Through this project, I learned:
 10. Conclusion
 
 This project helped me understand the working of UART serial communication and its implementation using Verilog HDL. The simulation waveforms were used to observe the FSM transitions, data transmission, and internal counter operation.
+
+
+
