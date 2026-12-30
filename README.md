@@ -2,188 +2,154 @@ UART Transmitter using Verilog HDL
 
 1. Project Overview
 
-This project implements a UART (Universal Asynchronous Receiver Transmitter) Transmitter using Verilog HDL.
+This project implements a UART (Universal Asynchronous Receiver/Transmitter) transmitter using Verilog HDL.
 
-The main aim of this project is to understand how parallel data is converted into serial data and transmitted one bit at a time.
+The transmitter converts parallel 8-bit data into serial data and sends it one bit at a time through the TX line. An FSM (Finite State Machine) controls the transmission process.
 
-The design uses a Finite State Machine (FSM) to control the transmission process. The design was simulated using EDA Playground and Icarus Verilog.
+The design is simulated using EDA Playground.
 
-2. UART Specifications
+2. Project Specifications
 
-Parameter| Value
+Parameter| Specification
+Project Name| UART Transmitter
+Design Language| Verilog HDL
+Communication Type| Serial Communication
 Clock Frequency| 50 MHz
 Clock Period| 20 ns
-Data Bits| 8
+Data Width| 8 bits
 Parity| None
 Stop Bits| 1
-Frame Format| 8N1
-Transmission Order| LSB First
-CLKS_PER_BIT (simulation)| 4
-
-Note: A "CLKS_PER_BIT" value of 4 is used in the testbench to make simulation faster and easier to observe. For a 50 MHz clock and a target baud rate of 9600, the calculated value would be approximately 5208.
+UART Configuration| 8N1
+Data Transmission| LSB First
+FSM States| IDLE, START, DATA, STOP
+Simulation Tool| EDA Playground
+Simulation CLKS_PER_BIT| 4
 
 3. Working Principle
 
-UART transmission takes place through four main FSM states:
+The UART transmitter operates using four FSM states:
 
-- IDLE: The transmitter waits for a transmission request. The TX line remains HIGH.
-- START: When a transmission request is received, the transmitter sends a LOW start bit.
-- DATA: The 8 data bits are transmitted one by one, starting from the Least Significant Bit (LSB).
-- STOP: After all 8 data bits are transmitted, a HIGH stop bit is sent.
+State| State Encoding| Function
+IDLE| 2'b00| Waits for a transmission request
+START| 2'b01| Sends the start bit (logic LOW)
+DATA| 2'b10| Sends 8 data bits, one at a time
+STOP| 2'b11| Sends the stop bit (logic HIGH)
 
-After completing the transmission, the FSM returns to the IDLE state.
+The transmission follows this sequence:
 
-The transmission sequence is:
+IDLE → START → DATA → STOP → IDLE
 
-"IDLE → START → DATA → STOP → IDLE"
+The UART transmitter sends the least significant bit (LSB) first.
 
-4. Baud Counter and CLKS_PER_BIT
-
-The UART transmitter uses a counter called "baud_count" to control the duration of each transmitted bit.
-
-The number of clock cycles required for one bit is calculated using:
-
-[
-CLKS_PER_BIT = \frac{Clock\ Frequency}{Baud\ Rate}
-]
-
-For the actual simulation:
-
-- Clock period = 20 ns
-- Clock frequency = 50 MHz
-- CLKS_PER_BIT = 4
-
-The "baud_count" counter counts clock cycles and helps determine when the transmitter should move to the next bit.
-
-Using 4 clock cycles per bit makes the simulation shorter and allows the transmission process to be observed easily in the waveform viewer.
-
-5. Project Structure
-
-UART/
-│
-├── uart_tx.v
-├── tb_uart_tx.v
-├── README.md
-│
-└── waveforms/
-    ├── initial.png
-    ├── fsm.png
-    └── detailed.png
-
-- "uart_tx.v" – Contains the UART transmitter design.
-- "tb_uart_tx.v" – Contains the testbench used to verify the design.
-- "waveforms/" – Contains the simulation waveform screenshots.
-
-6. Simulation Results and Waveform Analysis
-
-6.1 Initial UART Waveform
-
-"Initial UART Waveform" (waveforms/initial.png)
-
-Explanation:
-
-This waveform shows the overall operation of the UART transmitter.
-
-The important signals are:
-
-- "clk" – Provides the clock signal.
-- "reset" – Initializes the transmitter.
-- "tx_start" – Requests the transmitter to begin sending data.
-- "tx_data[7:0]" – Contains the 8-bit parallel input data.
-- "tx" – Carries the serial output.
-- "busy" – Indicates whether the transmitter is currently transmitting.
-
-When "tx_start" is activated, the transmitter accepts the input data and begins the transmission process.
-
-6.2 FSM Waveform
-
-"FSM Waveform" (waveforms/fsm.png)
-
-Explanation:
-
-This waveform shows how the Finite State Machine controls the UART transmission.
-
-The FSM has four states:
-
-State| Binary Value| Decimal Value
-IDLE| 00| 0
-START| 01| 1
-DATA| 10| 2
-STOP| 11| 3
-
-The transmitter moves through the following sequence:
-
-"IDLE → START → DATA → STOP → IDLE"
-
-- In IDLE, the transmitter waits for a request.
-- In START, the TX line becomes LOW.
-- In DATA, the input bits are transmitted one by one.
-- In STOP, the TX line becomes HIGH.
-
-This waveform helps us understand how the FSM controls each stage of transmission.
-
-6.3 Detailed Internal UART Waveform
-
-"Detailed UART Waveform" (waveforms/detailed.png)
-
-Explanation:
-
-This waveform provides a closer look at the internal signals of the UART transmitter.
-
-The important signals are:
-
-- "state[1:0]" – Shows the current FSM state.
-- "bit_count[2:0]" – Tracks which data bit is currently being transmitted, from bit 0 to bit 7.
-- "baud_count[12:0]" – Counts clock cycles for each bit period.
-- "tx" – Shows the actual serial output.
-- "tx_data[7:0]" – Shows the original parallel input data.
-- "busy" – Indicates whether transmission is in progress.
-
-For example, when the input data is:
-
-"8'b11001010"
-
-The data is transmitted LSB first in this order:
+For example, the input data "8'b11001010" (CA in hexadecimal) is transmitted in this order:
 
 "0 → 1 → 0 → 1 → 0 → 0 → 1 → 1"
 
-The START bit is LOW, followed by the 8 data bits and then the HIGH STOP bit.
+4. Baud Rate and Clock Configuration
 
-The detailed waveform helps us understand how the FSM, bit counter and baud counter work together to transmit data serially.
+The baud counter controls how long each transmitted bit remains on the TX line.
+
+The number of clock cycles per bit is calculated using:
+
+"CLKS_PER_BIT = Clock Frequency / Baud Rate"
+
+For a 50 MHz clock and 9600 baud:
+
+"CLKS_PER_BIT = 50,000,000 / 9600 ≈ 5208"
+
+For faster simulation, CLKS_PER_BIT = 4 is used in the testbench. This reduces the simulation time while allowing the transmission sequence to be observed.
+
+Note: The simulation uses CLKS_PER_BIT = 4; 5208 is the calculated value for 9600 baud at 50 MHz.
+
+5. Project Structure
+
+File| Description
+"uart_tx.v"| Main UART transmitter design
+"tb_uart_tx.v"| Testbench for simulating the transmitter
+"README.md"| Project documentation
+"waveforms/"| Contains simulation waveform screenshots
+
+6. Simulation Results and Waveform Analysis
+
+The UART transmitter was simulated using EDA Playground. The following waveforms show the overall transmission, FSM operation, and internal signal behaviour.
+
+6.1 Initial UART Waveform
+
+"Initial UART Waveform" (uart_tx_initial_waveform.png)
+
+Observation:
+
+- "clk" provides the clock signal to the design.
+- "reset" initializes the transmitter.
+- "tx_start" requests a new transmission.
+- "tx_data" contains the 8-bit input data.
+- "tx" is the serial output line.
+- "busy" indicates whether transmission is in progress.
+
+This waveform provides an overall view of the UART transmitter operation.
+
+6.2 FSM State Waveform
+
+"FSM Waveform" (uart_tx_fsm_waveform.png)
+
+Observation:
+
+The waveform shows the transitions between the four FSM states:
+
+- IDLE (0): The transmitter waits for a request.
+- START (1): The start bit is transmitted.
+- DATA (2): The 8 data bits are transmitted sequentially.
+- STOP (3): The stop bit is transmitted.
+
+After completing the transmission, the FSM returns to the IDLE state.
+
+6.3 Detailed Internal UART Waveform
+
+"Detailed UART Waveform" (uart_tx_final_waveform.png)
+
+Observation:
+
+This waveform provides a closer look at the internal working of the UART transmitter.
+
+- "state[1:0]" represents the current FSM state.
+- "bit_count[2:0]" tracks the data bit being transmitted.
+- "baud_count" counts clock cycles for each bit period.
+- "tx_data" displays the input data.
+- "tx" shows the serial output.
+- "busy" remains HIGH during transmission and returns LOW after completion.
+
+The waveform helps verify the sequential transmission of data bits and the operation of the internal counters.
 
 7. Functional Verification
 
-The UART transmitter was checked for the following behaviours:
+The following behaviours were checked through simulation waveforms:
 
-1. Start Bit Generation: The TX output becomes LOW during the START state.
-2. Data Transmission: All 8 data bits are transmitted sequentially.
-3. LSB-First Transmission: The Least Significant Bit is transmitted first.
-4. Stop Bit Generation: The TX output becomes HIGH during the STOP state.
-5. Busy Signal: The BUSY signal becomes HIGH during transmission and LOW after completion.
-6. Reset Operation: When reset is activated, the transmitter returns to its initial IDLE condition.
+Test| Expected Behaviour
+Reset| Transmitter returns to IDLE
+Start Bit| TX line goes LOW
+Data Transmission| 8 data bits are transmitted sequentially
+LSB First| Least significant bit is transmitted first
+Stop Bit| TX line goes HIGH
+Busy Signal| HIGH during transmission and LOW after completion
 
 8. Tools Used
 
 - Verilog HDL
 - EDA Playground
-- Icarus Verilog
-- EPWave
+- EPWave waveform viewer
+- Icarus Verilog 12.0
 
 9. Learning Outcomes
 
 Through this project, I learned:
 
-- The basics of UART serial communication.
-- How parallel data is converted into serial data.
-- How to design a Finite State Machine using Verilog.
-- How counters are used for timing and bit selection.
-- How to write a Verilog testbench.
-- How to simulate and analyse digital waveforms.
+- Basics of UART serial communication.
+- Designing an FSM using Verilog HDL.
+- Understanding IDLE, START, DATA, and STOP states.
+- Using counters for timing control.
+- Serial transmission of 8-bit data.
+- Writing testbenches and analysing simulation waveforms.
 
 10. Conclusion
 
-This project helped me understand the working of UART serial communication and its implementation using Verilog HDL.
-
-I gained practical experience with FSM design, counters, serial data transmission, testbench development and waveform analysis.
-
-It was a useful hands-on project for strengthening my digital electronics and Verilog fundamentals.
+This project helped me understand the working of UART serial communication and its implementation using Verilog HDL. The simulation waveforms were used to observe the FSM transitions, data transmission, and internal counter operation.
