@@ -75,7 +75,7 @@ The UART transmitter was simulated using EDA Playground. The following waveforms
 
 6.1 Initial UART Waveform
 
-"Initial UART Waveform" (uart_tx_initial_waveform.png)
+![Initial UART Waveform](uart_tx_initial_waveform.png)
 
 Observation:
 
@@ -90,7 +90,7 @@ This waveform provides an overall view of the UART transmitter operation.
 
 6.2 FSM State Waveform
 
-"FSM Waveform" (uart_tx_fsm_waveform.png)
+![FSM Waveform](uart_tx_fsm_waveform.png)
 
 Observation:
 
@@ -105,7 +105,7 @@ After completing the transmission, the FSM returns to the IDLE state.
 
 6.3 Detailed Internal UART Waveform
 
-"Detailed UART Waveform" (uart_tx_final_waveform.png)
+![Detailed UART Waveform] (uart_tx_final_waveform.png)
 
 Observation:
 
