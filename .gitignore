@@ -1,0 +1,16 @@
+# Simulation output files
+*.vcd
+*.fst
+*.log
+
+# Temporary files
+*.tmp
+*.bak
+
+# Editor files
+.vscode/
+.idea/
+
+# Operating system files
+.DS_Store
+Thumbs.db
