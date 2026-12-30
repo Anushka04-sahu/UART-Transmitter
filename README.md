@@ -1,6 +1,6 @@
-UART Transmitter using Verilog HDL
+#UART Transmitter using Verilog HDL
 
-1. Project Overview
+##1. Project Overview
 
 This project implements a UART (Universal Asynchronous Receiver/Transmitter) transmitter using Verilog HDL.
 
@@ -52,7 +52,7 @@ For example, the input data "8'b11001010" (CA in hexadecimal) is transmitted in 
 
 "0 → 1 → 0 → 1 → 0 → 0 → 1 → 1"
 
-4. Baud Rate and Clock Configuration
+##4. Baud Rate and Clock Configuration
 
 The baud counter controls how long each transmitted bit remains on the TX line.
 The number of clock cycles per bit is calculated using:
@@ -65,7 +65,7 @@ For faster simulation, CLKS_PER_BIT = 4 is used in the testbench. This reduces t
 
 Note: The simulation uses CLKS_PER_BIT = 4; 5208 is the calculated value for 9600 baud at 50 MHz.
 
-5. Project Structure
+##5. Project Structure
 
 File| Description
 "uart_tx.v"| Main UART transmitter design
@@ -73,7 +73,7 @@ File| Description
 "README.md"| Project documentation
 
 
-6. Simulation Results and Waveform Analysis
+##6. Simulation Results and Waveform Analysis
 
 The UART transmitter was simulated using EDA Playground. The following waveforms show the overall transmission, FSM operation, and internal signal behaviour.
 
@@ -126,26 +126,27 @@ This waveform provides a closer look at the internal working of the UART transmi
 
 The waveform helps verify the sequential transmission of data bits and the operation of the internal counters.
 
-7. Functional Verification
+##7. Functional Verification
 
 The following behaviours were checked through simulation waveforms:
 
-Test| Expected Behaviour
-Reset| Transmitter returns to IDLE
-Start Bit| TX line goes LOW
-Data Transmission| 8 data bits are transmitted sequentially
-LSB First| Least significant bit is transmitted first
-Stop Bit| TX line goes HIGH
-Busy Signal| HIGH during transmission and LOW after completion
+|Test| Expected Behaviour |
+|----|--------------------|
+|Reset| Transmitter returns to IDLE|
+|Start Bit| TX line goes LOW|
+|Data Transmission| 8 data bits are transmitted sequentially|
+|LSB First| Least significant bit is transmitted first|
+|Stop Bit| TX line goes HIGH|
+|Busy Signal| HIGH during transmission and LOW after completion|
 
-8. Tools Used
+##8. Tools Used
 
 - Verilog HDL
 - EDA Playground
 - EPWave waveform viewer
 - Icarus Verilog 12.0
 
-9. Learning Outcomes
+##9. Learning Outcomes
 
 Through this project, I learned:
 
@@ -156,7 +157,7 @@ Through this project, I learned:
 - Serial transmission of 8-bit data.
 - Writing testbenches and analysing simulation waveforms.
 
-10. Conclusion
+##10. Conclusion
 
 This project helped me understand the working of UART serial communication and its implementation using Verilog HDL. The simulation waveforms were used to observe the FSM transitions, data transmission, and internal counter operation.
 
